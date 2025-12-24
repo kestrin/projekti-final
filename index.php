@@ -1,21 +1,14 @@
 <?php
-session_start();
-require 'config.php';
+$host = "localhost";
+$user = "root";
+$password = "";
+$database = "premium_hotel";
 
-if (!isset($_SESSION['user_id'])) {
-    header("Location: login.php");
+$conn = new mysqli($host, $user, $password, $database);
+
+if ($conn->connect_error) {
+    die("Database connection failed: " . $conn->connect_error);
 }
-
-$rooms = $conn->query("SELECT * FROM rooms");
 ?>
-
-<h2>Available Rooms</h2>
-<?php while ($r = $rooms->fetch_assoc()): ?>
-    <div>
-        Room <?= $r['room_number'] ?> - <?= $r['type'] ?> - $<?= $r['price'] ?>
-        <a href="reserve.php?id=<?= $r['id'] ?>">Reserve</a>
-    </div>
-<?php endwhile; ?>
-
-<a href="my_reservations.php">My Reservations</a>
-<a href="logout.php">Logout</a> 
+index.php
+Displaying rezervo.html.

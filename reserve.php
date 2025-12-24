@@ -1,29 +1,40 @@
 <?php
-session_start();
-require 'config.php';
+require "db.php";
 
-if (!isset($_SESSION['user_id'])) {
-    header("Location: login.php");
-}
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
-$room_id = $_GET['id'];
+    $full_name = $_POST["full_name"];
+    $email = $_POST["email"];
+    $check_in = $_POST["check_in"];
+    $check_out = $_POST["check_out"];
+    $room_type = $_POST["room_type"];
+    $persons = $_POST["persons"];
 
-if ($_POST) {
-    $check_in = $_POST['check_in'];
-    $check_out = $_POST['check_out'];
-    $uid = $_SESSION['user_id'];
+    $stmt = $conn->prepare(
+        "INSERT INTO reservations 
+        (full_name, email, check_in, check_out, room_type, persons) 
+        VALUES (?, ?, ?, ?, ?, ?)"
+    );
 
-    $sql = "INSERT INTO reservations (user_id, room_id, check_in, check_out)
-            VALUES ($uid, $room_id, '$check_in', '$check_out')";
-    $conn->query($sql);
+    $stmt->bind_param(
+        "sssssi",
+        $full_name,
+        $email,
+        $check_in,
+        $check_out,
+        $room_type,
+        $persons
+    );
 
-    echo "Reservation complete! <a href='my_reservations.php'>View reservations</a>";
-    exit;
+    if ($stmt->execute()) {
+        echo "Rezervimi u ruajt me sukses!";
+    } else {
+        echo "Gabim gjatë rezervimit!";
+    }
+
+    $stmt->close();
+    $conn->close();
 }
 ?>
-
-<form method="post">
-    Check-in: <input type="date" name="check_in"><br>
-    Check-out: <input type="date" name="check_out"><br>
-    <button>Reserve</button>
-</form>
+reserve.php
+Displaying rezervo.html.

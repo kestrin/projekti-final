@@ -1,0 +1,155 @@
+Conversation opened. 1 read message.
+
+Skip to content
+Using Gmail with screen readers
+7 of 698
+(no subject)
+Inbox
+
+Artur Raci
+Attachments
+Mon, Dec 22, 8:18 PM (2 days ago)
+to me
+
+projekti final veq bone databazen me premium_htel se une punoj me tjer sen
+ 4 Attachments
+  •  Scanned by Gmail
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rezervimi</title>
+    <style>
+        #reservation{
+    background:#0f0f0f;
+    border-radius:30px;
+    padding: 100px;
+}
+
+.reservation-form{
+    max-width:700px;
+    margin:0 auto;
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.reservation-form input,
+.reservation-form select{
+    padding:15px;
+    background:#141414;
+    border:1px solid rgba(255,255,255,.1);
+    color:#fff;
+    border-radius:10px;
+    font-size:15px;
+}
+
+.reservation-form label{
+    font-size:14px;
+    opacity:.8;
+}
+
+.dates{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.reservation-form button{
+    padding:16px;
+    background:gold;
+    color:#000;
+    border:none;
+    font-size:16px;
+    cursor:pointer;
+    transition:.3s;
+    border-radius:10px;
+}
+
+.reservation-form button:hover{
+    background:#d4af37;
+}
+
+#reservation-message{
+    margin-top:10px;
+    color:lightgreen;
+    text-align:center;
+}
+h1{
+    color: white;
+}
+label{
+    color: white;
+}
+
+    </style>
+</head>
+<body>
+<section id="reservation">
+    <div class="title">
+        <h1>Rezervo <span>Tani</span></h1>
+    </div>
+
+    <form class="reservation-form" onsubmit="reserveHotel(event)">
+        <input type="text" name="full_name" placeholder="Emri dhe Mbiemri" required>
+        <input type="email" name="email" placeholder="Email" required>
+        
+        <div class="dates">
+            <div>
+                <label>Check-in</label>
+                <input type="date" required>
+            </div>
+            <div>
+                <label>Check-out</label>
+                <input type="date" required>
+            </div>
+        </div>
+
+        <select required>
+            <option value="">Zgjidh Dhomën</option>
+            <option value="Suite Royal">Suite Royal</option>
+            <option value="Deluxe Room">Deluxe Room</option>
+            <option value="Executibe Room">Executive Room</option>
+        </select>
+
+        <select required>
+            <option value="">Numri i Personave</option>
+            <option value="1">1 Person</option>
+            <option value="2">2 Persona</option>
+            <option value="3">3 Persona</option>
+            <option value="4">4 Persona</option>
+        </select>
+
+        <button type="submit">Konfirmo Rezervimin</button>
+        <p id="reservation-message"></p>
+    </form>
+    <form class="reservation-form" action="reserve.php" method="POST"></form>
+
+
+</section>
+
+<script>
+document.getElementById("reservationForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const checkin = document.getElementById("checkin").value;
+    const checkout = document.getElementById("checkout").value;
+
+    if (name === "" || email === "" || checkin === "" || checkout === "") {
+        alert("Plotëso të gjitha fushat!");
+        return;
+    }
+
+    document.getElementById("successText").style.display = "block";
+});
+</script>
+
+
+
+</body>
+</html>
+rezervo.html
+Displaying rezervo.html.
